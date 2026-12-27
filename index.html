@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>AI Agents by Example · Budget assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <b>HK / AI AGENTS BY EXAMPLE</b
+    ><a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >Build Room ↗</a
+    >
+  </header>
+  <h1>Can the agent add up<span>?</span></h1>
+  <p>
+    Give a budget assistant one fictional month. Change a number, introduce a
+    contradiction and watch it decide whether to forecast or ask a question.
+  </p>
+  <main>
+    <section>
+      <div class="row">
+        <h2>Monthly ledger</h2>
+        <select aria-label="Load example" id="example">
+          <option>Balanced</option>
+          <option>Conflicting</option>
+          <option>Shortfall</option>
+        </select>
+      </div>
+      <small>USD · whole dollars</small>
+      <form id="data">
+        <fieldset id="fields"></fieldset>
+        <button id="run">Run assistant →</button>
+      </form>
+    </section>
+    <article aria-live="polite">
+      <div class="row">
+        <small>06 / MONTH PROJECTION</small><small id="status"></small>
+      </div>
+      <div id="result"></div>
+      <p id="explanation"></p>
+      <div id="chart">
+        <div id="bars"></div>
+        <div class="row">
+          <small id="start"></small><small id="end"></small>
+        </div>
+      </div>
+      <p><b>Decision trace</b></p>
+      <ol id="trace"></ol>
+    </article>
+  </main>
+  <details>
+    <summary>Compare the result with an AI model</summary>
+    <p>
+      The assistant above uses deterministic tools. Copy the prompt below into
+      your preferred model using fictional data. Paste the dollar forecast or
+      the word ASK below to check its answer.
+    </p>
+    <pre id="prompt"></pre>
+    <form id="compare" class="row">
+      <input
+        required
+        id="guess"
+        aria-label="Model answer"
+        placeholder="Amount or ASK"
+      /><button>Check answer</button>
+    </form>
+    <p role="status" id="check"></p>
+  </details>
+  <footer>
+    Himanshu Kumar <a href="https://github.com/codewithimanshu">GitHub</a
+    ><a href="https://www.linkedin.com/in/codewithimanshu">LinkedIn</a
+    ><a href="https://instagram.com/codewithimanshu">Instagram</a>
+  </footer>
+  <script src="assistant.js"></script>
+</html>
